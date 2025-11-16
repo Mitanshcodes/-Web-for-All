@@ -1,0 +1,29 @@
+{
+  "name": "web-for-all",
+  "version": "1.0.0",
+  "description": "Advanced accessibility scanner for ADA and WCAG compliance with AI-powered insights",
+  "main": "background.js",
+  "scripts": {
+    "build": "node build.js",
+    "watch": "node build.js --watch"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "ada",
+    "chrome-extension"
+  ],
+  "author": "Web-for-All Team",
+  "license": "MIT",
+  "dependencies": {
+    "motion": "^12.23.22"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mitanshcodes/-Web-for-All.git"
+  }
+}

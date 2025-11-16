@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web-for-All Test Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+    }
+    .test-section {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .test-section h2 {
+      margin-top: 0;
+      color: #2563eb;
+    }
+    
+    /* Intentional accessibility violations */
+    
+    /* Missing alt text images */
+    .image-test img {
+      width: 200px;
+      height: 150px;
+      margin: 10px;
+      border: 2px solid #ddd;
+    }
+    
+    /* Non-keyboard accessible elements */
+    .clickable-div {
+      background: #3b82f6;
+      color: white;
+      padding: 12px 24px;
+      cursor: pointer;
+      display: inline-block;
+      border-radius: 6px;
+      margin: 10px 0;
+    }
+    
+    /* Form without labels */
+    .form-test input {
+      display: block;
+      margin: 10px 0;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    
+    /* Low contrast text (intentionally bad) */
+    .low-contrast {
+      color: #aaa;
+      background: #f0f0f0;
+      padding: 10px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 Web-for-All Auto-Fix Test Page</h1>
+  <p>This page has intentional accessibility violations to test the auto-fix feature.</p>
+
+  <!-- Test 1: Images without alt text -->
+  <div class="test-section">
+    <h2>📸 Test 1: Images (Missing Alt Text)</h2>
+    <p>These images are missing alt attributes:</p>
+    <div class="image-test">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150'%3E%3Crect fill='%234f46e5' width='200' height='150'/%3E%3Ctext x='50%25' y='50%25' fill='white' text-anchor='middle' dy='.3em' font-size='20'%3EImage 1%3C/text%3E%3C/svg%3E">
+      
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150'%3E%3Crect fill='%2310b981' width='200' height='150'/%3E%3Ctext x='50%25' y='50%25' fill='white' text-anchor='middle' dy='.3em' font-size='20'%3EImage 2%3C/text%3E%3C/svg%3E">
+      
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150'%3E%3Crect fill='%23f59e0b' width='200' height='150'/%3E%3Ctext x='50%25' y='50%25' fill='white' text-anchor='middle' dy='.3em' font-size='20'%3EImage 3%3C/text%3E%3C/svg%3E">
+    </div>
+    <p><strong>Expected Fix:</strong> Auto-add alt attributes to all images</p>
+  </div>
+
+  <!-- Test 2: Keyboard Navigation -->
+  <div class="test-section">
+    <h2>⌨️ Test 2: Keyboard Navigation</h2>
+    <p>This div looks like a button but isn't keyboard accessible:</p>
+    <div class="clickable-div" onclick="alert('Clicked!')">
+      Click Me (DIV, not accessible)
+    </div>
+    <p><strong>Expected Fix:</strong> Add tabindex="0" and role="button", enable Enter/Space key support</p>
+  </div>
+
+  <!-- Test 3: Form Controls -->
+  <div class="test-section">
+    <h2>📝 Test 3: Form Controls (Missing Labels)</h2>
+    <p>These form inputs have no labels:</p>
+    <div class="form-test">
+      <input type="text" placeholder="Name" id="name-input">
+      <input type="email" placeholder="Email" id="email-input">
+      <input type="tel" placeholder="Phone" id="phone-input">
+    </div>
+    <p><strong>Expected Fix:</strong> Auto-generate and associate labels with inputs</p>
+  </div>
+
+  <!-- Test 4: Low Contrast (Note: This is NOT auto-fixable in current version) -->
+  <div class="test-section">
+    <h2>🎨 Test 4: Color Contrast</h2>
+    <div class="low-contrast">
+      This text has poor contrast (light gray on light background) - hard to read!
+    </div>
+    <p><strong>Note:</strong> Color contrast fixes are complex and may not work on all sites due to CSS specificity.</p>
+  </div>
+
+  <div class="test-section">
+    <h2>✅ How to Test</h2>
+    <ol>
+      <li>Open the Web-for-All extension popup</li>
+      <li>Click "⚡ Run Accessibility Scan"</li>
+      <li>You should see violations for:
+        <ul>
+          <li>3 images without alt text</li>
+          <li>1 keyboard navigation issue</li>
+          <li>3 form inputs without labels</li>
+        </ul>
+      </li>
+      <li>Click "⚡ Apply Fix" on an <strong>Image</strong> violation</li>
+      <li>Right-click the image and select "Inspect"</li>
+      <li>You should see: <code>&lt;img ... alt="..."&gt;</code></li>
+      <li>Try "⚡ Auto-Fix All Issues" to fix all 7 violations at once</li>
+      <li>Re-scan to verify the violations are gone!</li>
+    </ol>
+  </div>
+
+  <div class="test-section">
+    <h2>🔍 Debug in Console</h2>
+    <p>Open DevTools Console (F12 or Cmd+Option+J) and run:</p>
+    <pre style="background: #1a1d24; color: #10b981; padding: 12px; border-radius: 6px; overflow-x: auto;">
+// Check if images have alt text now
+document.querySelectorAll('img').forEach((img, i) => {
+  console.log(`Image ${i+1}:`, img.hasAttribute('alt') ? '✅ Has alt' : '❌ Missing alt');
+});
+
+// Check the actual alt values
+document.querySelectorAll('img[alt]').forEach((img, i) => {
+  console.log(`Alt text ${i+1}:`, img.getAttribute('alt'));
+});
+    </pre>
+  </div>
+
+  <script>
+    // Add some interactivity to the clickable div
+    document.querySelector('.clickable-div').addEventListener('click', function() {
+      this.style.background = '#10b981';
+      this.textContent = '✅ Clicked! (But still not keyboard accessible until fixed)';
+      setTimeout(() => {
+        this.style.background = '#3b82f6';
+        this.textContent = 'Click Me (DIV, not accessible)';
+      }, 2000);
+    });
+
+    console.log('📝 Web-for-All Test Page Loaded');
+    console.log('🔍 Run these commands after applying fixes:');
+    console.log('   document.querySelectorAll("img[alt]").length // Should be 3');
+    console.log('   document.querySelector(".clickable-div").hasAttribute("tabindex") // Should be true');
+    console.log('   document.querySelectorAll("label").length // Should be 3');
+  </script>
+</body>
+</html>

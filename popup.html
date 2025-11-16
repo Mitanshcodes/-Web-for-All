@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web-for-All - Accessibility Scanner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Main Header -->
+    <header class="extension-header">
+      <div class="header-content">
+        <img src="assets/icons/icon32.png" class="brand-icon" alt="" />
+        <div class="brand-text">
+          <h1 class="brand-name">Web-for-All</h1>
+          <p class="brand-tagline">Accessibility Scanner</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="content-wrapper">
+      <!-- Scan Button Section -->
+      <div class="scan-section">
+        <button id="startScanBtn" class="scan-button" aria-label="Start accessibility scan">
+          <span class="scan-icon">⚡</span> Run Accessibility Scan
+        </button>
+        <div class="scan-button-glow"></div>
+      </div>
+
+      <!-- Results Card (hidden initially) -->
+      <section id="resultsCard" class="results-card hidden" role="region" aria-live="polite">
+        <!-- Score will be injected here -->
+      </section>
+
+      <!-- Before/After Comparison -->
+      <section id="beforeAfterCard" class="before-after-card hidden">
+        <h3>📊 Before & After Comparison</h3>
+        <div class="score-comparison">
+          <div class="before-score">
+            <label>Before</label>
+            <div id="beforeScore" class="score-big">-</div>
+          </div>
+          <div class="improvement-arrow">→</div>
+          <div class="after-score">
+            <label>After</label>
+            <div id="afterScore" class="score-big">-</div>
+          </div>
+        </div>
+        <div id="improvement" class="improvement-text"></div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span id="fixesCount" class="stat-value">0</span>
+            <span class="stat-label">Fixes Applied</span>
+          </div>
+          <div class="stat-item">
+            <span id="timeSaved" class="stat-value">0m</span>
+            <span class="stat-label">Time Saved</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- User Overlays -->
+      <section id="userOverlaysCard" class="user-overlays-card">
+        <h3>♿ User Accessibility Overlays</h3>
+        <div class="overlays-grid">
+          <button id="highContrastBtn" class="overlay-toggle" title="Yellow text on black background">
+            <span class="icon">🌓</span>
+            <span>High Contrast</span>
+          </button>
+          <button id="simpleTypographyBtn" class="overlay-toggle" title="Readable fonts with better spacing">
+            <span class="icon">📖</span>
+            <span>Simple Typography</span>
+          </button>
+          <button id="jumpMenuBtn" class="overlay-toggle" title="Quick navigation menu (Alt+J)">
+            <span class="icon">🎯</span>
+            <span>Jump Menu</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Violations Section -->
+      <section id="violationsSection" class="violations-section hidden">
+        <!-- Auto-Fix Button -->
+        <div class="auto-fix-section">
+          <button id="autoFixAllBtn" class="auto-fix-button">
+            <span class="auto-fix-icon">🤖</span> Auto-Fix Top Issues
+          </button>
+          <div id="autoFixStatus" class="auto-fix-status"></div>
+        </div>
+
+        <!-- Filter Toolbar -->
+        <div class="filter-toolbar">
+          <div class="toolbar-start">
+            <span class="toolbar-label">View:</span>
+
+            <!-- Scope Filter (All/Auto-fixable) -->
+            <div class="filter-dropdown">
+              <button
+                id="scopeFilterBtn"
+                class="filter-button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span id="scopeFilterLabel">All Issues</span>
+                <svg class="chevron-icon" width="10" height="10" viewBox="0 0 20 20" aria-hidden="true">
+                  <path fill="currentColor" d="M5 7l5 6 5-6z" />
+                </svg>
+              </button>
+              <ul id="scopeFilterMenu" class="dropdown-menu" role="listbox" aria-label="Scope filter">
+                <li role="option" data-filter="all" aria-selected="true">All Issues</li>
+                <li role="option" data-filter="fixable">Auto-fixable Only</li>
+              </ul>
+            </div>
+
+            <!-- Combined Category/Severity Filter -->
+            <div class="filter-dropdown">
+              <button
+                id="categoryFilterBtn"
+                class="filter-button"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <span>Category / Severity</span>
+                <svg class="chevron-icon" width="10" height="10" viewBox="0 0 20 20" aria-hidden="true">
+                  <path fill="currentColor" d="M5 7l5 6 5-6z" />
+                </svg>
+              </button>
+              <div id="categoryFilterPanel" class="filter-panel" role="dialog" aria-label="Category and severity filters">
+                <div class="panel-section">
+                  <div class="section-title">Category</div>
+                  <ul id="categoryList" class="option-list" role="listbox" aria-label="Category">
+                    <!-- Populated dynamically -->
+                  </ul>
+                </div>
+                <hr class="panel-divider" />
+                <div class="panel-section">
+                  <div class="section-title">Severity</div>
+                  <ul id="severityList" class="option-list" role="listbox" aria-label="Severity">
+                    <li role="option" data-filter="" aria-selected="true">
+                      <span class="option-radio"></span>Any
+                    </li>
+                    <li role="option" data-filter="critical">
+                      <span class="option-radio"></span>Critical
+                    </li>
+                    <li role="option" data-filter="moderate">
+                      <span class="option-radio"></span>Moderate
+                    </li>
+                    <li role="option" data-filter="minor">
+                      <span class="option-radio"></span>Minor
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="toolbar-end">
+            <button id="exportReportBtn" class="icon-button" data-tooltip="Export Report" aria-label="Export report">
+              <svg fill="currentColor" width="20px" height="20px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/>
+                <path d="M8 15h8v2H8zm0-4h8v2H8zm0-4h5v2H8z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Issue Counter -->
+        <div class="issue-counter">
+          <span id="issueCount" class="counter-value">0</span>
+          <span class="counter-label"> violations found</span>
+        </div>
+
+        <!-- Issues List Container -->
+        <div id="issuesList" class="issues-container"></div>
+      </section>
+
+      <!-- Help Section -->
+      <div class="help-section">
+        <details class="help-details">
+          <summary class="help-summary">
+            <svg class="help-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <path d="M12 17h.01"></path>
+            </svg>
+            <span>About Web-for-All</span>
+          </summary>
+          <div class="help-content">
+            <p>Web-for-All performs comprehensive accessibility audits based on WCAG 2.1 and ADA standards.</p>
+            <p>The scanner evaluates images, contrast, keyboard navigation, forms, semantic structure, media, and viewport settings to help you build inclusive websites.</p>
+          </div>
+        </details>
+      </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="popup.bundle.js"></script>
+    <script src="animations.bundle.js"></script>
+  </body>
+</html>
